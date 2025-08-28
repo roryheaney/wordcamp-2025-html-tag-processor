@@ -1,0 +1,50 @@
+/* Wrapper keeps overlay positioned above the original markup */
+.fs-video-wrap {
+	position: relative;
+	display: block;
+	inline-size: 100%;
+}
+
+/* Full-cover overlay with the poster as background */
+.fs-video-overlay {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-position: center center;
+	z-index: 1;
+	cursor: pointer;
+}
+
+/* Play button */
+.fs-video-overlay button {
+	appearance: none;
+	border: 0;
+	border-radius: 9999px;
+	inline-size: 72px;
+	block-size: 72px;
+	background: rgba(0, 0, 0, 0.55);
+	color: white;
+	font-size: 0;
+	/* hide text if any */
+	position: relative;
+}
+
+/* Triangle icon */
+.fs-video-overlay button::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	border-style: solid;
+	border-width: 35px 0px 35px 63px;
+	border-color: transparent transparent transparent white;
+	transform: translateX(4px);
+}
+
+.fs-video-overlay button:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 3px;
+}
